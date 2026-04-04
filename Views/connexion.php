@@ -1,6 +1,7 @@
 <?php
 session_start();
 
+//Afficher les messages d'erreur et de succes
 if (isset($_SESSION['error_message'])) {
     echo "<div class='alert alert-danger'>" . $_SESSION['error_message'] . "</div>";
     unset($_SESSION['error_message']);

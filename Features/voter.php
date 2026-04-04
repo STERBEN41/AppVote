@@ -16,7 +16,7 @@ if (!isset($_SESSION['user'])) {
 
 if (!isset($_POST['id_candidature'], $_POST['id_scrutin'])) {
     $_SESSION['error_message'] = "Données invalides ou manquantes.";
-    header('location: ../Views/liste.php');
+    header('location: ../Views/scrutins.php');
     exit();
 } else {
 
@@ -31,7 +31,7 @@ if (!isset($_POST['id_candidature'], $_POST['id_scrutin'])) {
 
     if ($checkVote->rowCount() > 0) {
         $_SESSION['error_message'] = "Vous avez déjà voté.";
-        header("Location: ../Views/liste_des_candidats.php");
+        header("Location: ../Views/scrutins.php");
         exit();
     }
 
@@ -41,7 +41,7 @@ if (!isset($_POST['id_candidature'], $_POST['id_scrutin'])) {
 
     if ($checkCandidature->rowCount() == 0) {
         $_SESSION['error_message'] = "Candidature invalide";
-        header('location: ../Views/liste.php');
+        header('location: ../Views/scrutins.php');
         exit();
     }
 
@@ -51,7 +51,7 @@ if (!isset($_POST['id_candidature'], $_POST['id_scrutin'])) {
 
     if ($requete->rowCount() == 0) {
         $_SESSION['error_message'] = "Scrutin fermé ou invalide.";
-        header('location: ../Views/liste.php');
+        header('location: ../Views/scrutins.php');
         exit();
     }
 
@@ -63,12 +63,12 @@ if (!isset($_POST['id_candidature'], $_POST['id_scrutin'])) {
     if ($sql->execute([$id_user, $id_candidature, $id_scrutin])) {
         $conn->commit(); // Validation de la transaction
         $_SESSION['succes_message'] = "votre vote a été enregistré avec succès.";
-        header("location: ../Views/liste.php");
+        header("location: ../Views/scrutins.php");
         exit();
     } else {
         $conn->rollBack(); // Annulation de la transaction en cas d'erreur si le reseau est couper par exemple.
         $_SESSION['error_message'] = "Une erreur est survenue lors de l'enregistrement de votre vote. Veuillez reessayer.";
-        header("location: ../Views/liste.php");
+        header("location: ../Views/scrutins.php");
         exit();
     }
 

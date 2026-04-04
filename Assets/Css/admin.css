@@ -1,0 +1,84 @@
+:root{
+    --main_color: #ffffff;
+    --second_color: #9acd32;
+    --third_color: #e53935;
+}
+
+/* GLOBAL */
+body{
+    font-family: Arial, sans-serif;
+    background-color: #f5f5f5;
+    padding: 20px;
+}
+
+/* NAVBAR */
+.navbar{
+    margin-bottom: 30px;
+}
+
+.navbar .nav-link{
+    color: #333;
+}
+
+.navbar .nav-link:hover{
+    color: var(--second_color);
+}
+
+/* TITRES */
+h1{
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+h2{
+    margin-top: 30px;
+    color: var(--second_color);
+}
+
+/* FORM */
+form{
+    background: white;
+    padding: 20px;
+    border-radius: 15px;
+    margin-bottom: 30px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+}
+
+/* INPUTS */
+input, textarea, select{
+    width: 100%;
+    padding: 10px;
+    margin-bottom: 15px;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+}
+
+input:focus, textarea:focus, select:focus{
+    border-color: var(--second_color);
+    outline: none;
+}
+
+/* BOUTONS */
+button{
+    background-color: var(--second_color);
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 25px;
+    transition: 0.3s;
+}
+
+button:hover{
+    background-color: #7fbf2f;
+}
+
+/* BOUTON DANGER */
+.btn-danger{
+    background-color: var(--third_color) !important;
+}
+
+/* FOOTER */
+footer{
+    background-color: #1e1e2f;
+    color: white;
+}

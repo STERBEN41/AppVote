@@ -1,0 +1,59 @@
+:root{
+    --main_color: #ffffff;
+    --second_color: #9acd32;
+    --third_color: #e53935;
+}
+
+body{
+    background-color: #f5f5f5;
+    font-family: Arial, sans-serif;
+    padding: 20px;
+}
+
+/* TITRES */
+h1, h2{
+    color: #333;
+}
+
+/* CARD SCRUTIN */
+.card{
+    border-radius: 15px;
+    border: none;
+    transition: 0.3s;
+}
+
+.card:hover{
+    transform: translateY(-5px);
+}
+
+/* BLOCS */
+div[style]{
+    background: white;
+    border-radius: 15px;
+    padding: 20px !important;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+}
+
+/* BUTTON */
+button{
+    padding: 8px 15px;
+    border-radius: 20px;
+    border: none;
+    background-color: var(--second_color);
+    color: white;
+    margin-right: 10px;
+}
+
+button:hover{
+    background-color: #7fbf2f;
+}
+
+button:disabled{
+    background-color: #ccc;
+}
+
+/* FOOTER */
+footer{
+    background-color: #1e1e2f;
+    color: white;
+}

@@ -42,7 +42,11 @@ $users = $usersStmt->fetchAll(PDO::FETCH_ASSOC);
                 <ul class="navbar-nav">
 
                     <li class="nav-item">
-                        <a class="nav-link" href="../Views/dashboard.php">Tableau de bord</a>
+                        <a class="nav-link" href="../Views/scrutins.php">Scrutins</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="../Views/dashboard.php">Dashboard</a>
                     </li>
 
                     <li class="nav-item">

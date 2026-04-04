@@ -32,6 +32,7 @@ $resultats = $sql->fetchAll(PDO::FETCH_ASSOC);
 ?>
 <!DOCTYPE html>
 <html lang="fr">
+
 <head>
     <meta charset="UTF-8">
     <title>Résultats</title>
@@ -51,14 +52,19 @@ $resultats = $sql->fetchAll(PDO::FETCH_ASSOC);
             <div class="collapse navbar-collapse justify-content-end">
                 <ul class="navbar-nav">
                     <?php if (isset($_SESSION['user']) && $_SESSION['user']['role'] === 'admin') { ?>
-                
+
                         <li class="nav-item>">
                             <a class="nav-link" href="../Views/admin.php">Espace admin</a>
                         </li>
+
+                        <li class="nav-item">
+                            <a class="nav-link" href="../Views/dashboard.php">Dashboard</a>
+                        </li>
+                        
                     <?php } ?>
 
                     <li class="nav-item">
-                        <a class="nav-link" href="../Views/dashboard.php">Tableau de bord</a>
+                        <a class="nav-link" href="../Views/scrutins.php">Scrutins</a>
                     </li>
 
                     <li class="nav-item">
@@ -100,7 +106,7 @@ $resultats = $sql->fetchAll(PDO::FETCH_ASSOC);
     </div>
 
     <div class="footer">
-        
+
         <!-- FOOTER -->
         <footer class="text-center mt-5 p-4">
             <p>© 2026 IAM - Plateforme de vote étudiant</p>
@@ -109,4 +115,5 @@ $resultats = $sql->fetchAll(PDO::FETCH_ASSOC);
     </div>
 
 </body>
+
 </html>
