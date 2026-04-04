@@ -50,7 +50,7 @@ session_start();
                         <?php } ?>
 
                         <li class="nav-item">
-                            <a class="nav-link" href="/App_Vote2/Views/dashboard.php">Tableau de bord</a>
+                            <a class="nav-link" href="/App_Vote2/Views/scrutins.php">Scrutins</a>
                         </li>
 
                         <li class="nav-item">
@@ -78,7 +78,7 @@ session_start();
             <?php
             if (isset($_SESSION['user'])) {
                 ?>
-                <a href="/App_Vote2/Views/dashboard.php" class="btn btn-main mt-4">
+                <a href="/App_Vote2/Views/scrutins.php" class="btn btn-main mt-4">
                     Voter maintenant
                 </a>
 

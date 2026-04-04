@@ -36,7 +36,7 @@ if (isset($_POST['creer_scrutin'])) {
     $stmt = $conn->prepare("INSERT INTO scrutin (`titre`, `description`, `date_debut`, `date_fin`, `statut`) VALUES (?, ?, ?, ?, 'actif')");
     if ($stmt->execute([$titre, $description, $date_debut, $date_fin])) {
         $_SESSION['success-message'] = "Scrutin créé avec succes.";
-        header('location: ../Views/dashboard.php');
+        header('location: ../Views/scrutins.php');
         exit();
     } else {
         $_SESSION['error_message'] = "Une erreur est survenue lors de la creation du scrutin.";
@@ -104,7 +104,7 @@ if (isset($_POST['ajouter_candidat'])) {
         $sql = $conn->prepare("UPDATE `users` SET `role` = 'candidat' WHERE `users`.`id_user` = ?");
         $sql->execute([$id_user]);
         $_SESSION['success_message'] = "Candidature ajoutee avec succes.";
-        header('location: ../Views/dashboard.php');
+        header('location: ../Views/scrutins.php');
         exit();
     } else {
         $_SESSION['error_message'] = "Une erreur est survenue lors de l'ajout du candidat.";

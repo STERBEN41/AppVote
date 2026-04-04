@@ -123,7 +123,7 @@ if (isset($_POST['email'], $_POST['password']) && !isset($_POST['confirm_passwor
         } else {
 
             $_SESSION['succes_message'] = "connexion reussie.";
-            header('Location:../Views/liste.php');
+            header('Location:../Views/scrutins.php');
             exit();
         }
 

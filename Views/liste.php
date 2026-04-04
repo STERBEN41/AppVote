@@ -62,11 +62,14 @@ $check->execute([$_SESSION['user']['id_user'], $id_scrutin]);
                             <a class="nav-link" href="../Views/admin.php">Espace Admin</a>
                         </li>
 
+                        <li class="nav-item">
+                            <a class="nav-link" href="../Views/dashboard.php">Dashboard</a>
+                        </li>
 
                     <?php } ?>
-                    
+
                     <li class="nav-item">
-                        <a class="nav-link" href="../Views/dashboard.php">Tableau de bord</a>
+                        <a class="nav-link" href="../Views/scrutins.php">Scrutins</a>
                     </li>
 
                     <li class="nav-item">
