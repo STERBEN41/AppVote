@@ -30,6 +30,17 @@ $listeCandidats = $stmt->fetchAll(PDO::FETCH_ASSOC);
 $check = $conn->prepare("SELECT id_vote FROM vote WHERE id_user = ? AND id_scrutin = ?");
 $check->execute([$_SESSION['user']['id_user'], $id_scrutin]);
 
+//Afficher les messages d'erreur et de succes
+if (isset($_SESSION['error_message'])) {
+    echo "<div class='alert alert-danger'>" . $_SESSION['error_message'] . "</div>";
+    unset($_SESSION['error_message']);
+}
+
+if (isset($_SESSION['succes_message'])) {
+    echo "<div class='alert alert-success'>" . $_SESSION['succes_message'] . "</div>";
+    unset($_SESSION['succes_message']);
+}
+
 ?>
 
 <!DOCTYPE html>
