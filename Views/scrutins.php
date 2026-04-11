@@ -109,21 +109,10 @@ $now = date('Y-m-d H:i:s');
             }
             ?>
 
-
-            <?php
-            // vérifier si déjà voté
-            $check = $conn->prepare("SELECT id_vote FROM vote WHERE id_user = ? AND id_scrutin = ?");
-            $check->execute([$id_user, $s['id_scrutin']]);
-            $alreadyVoted = $check->rowCount() > 0;
-            ?>
-
-            <?php if (!$alreadyVoted): ?>
                 <a href="liste.php?id_scrutin=<?= $s['id_scrutin'] ?>">
                     <button>Voter</button>
                 </a>
-            <?php else: ?>
-                <button disabled>Déjà voté</button>
-            <?php endif; ?>
+
 
             <a href="resultat.php?id_scrutin=<?= $s['id_scrutin'] ?>">
                 <button>Voir résultats</button>

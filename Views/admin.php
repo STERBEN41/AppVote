@@ -8,6 +8,17 @@ require_once("../Config/config.php");
 
 session_start();
 
+//Afficher les messages d'erreur et de succes 
+if (isset($_SESSION['error_message'])) {
+    echo "<div class='alert alert-danger'>" . $_SESSION['error_message'] . "</div>";
+    unset($_SESSION['error_message']);
+}
+
+if (isset($_SESSION['succes_message'])) {
+    echo "<div class='alert alert-success'>" . $_SESSION['succes_message'] . "</div>";
+    unset($_SESSION['succes_message']);
+}
+
 // Récupérer les scrutins pour la liste déroulante
 $scrutinsStmt = $conn->query("SELECT id_scrutin, titre FROM scrutin");
 $scrutins = $scrutinsStmt->fetchAll(PDO::FETCH_ASSOC);
@@ -15,6 +26,16 @@ $scrutins = $scrutinsStmt->fetchAll(PDO::FETCH_ASSOC);
 // Récuperer les utilisateurs pour liste deroulante
 $usersStmt = $conn->query("SELECT id_user, nom, prenom FROM users");
 $users = $usersStmt->fetchAll(PDO::FETCH_ASSOC);
+
+// Récupérer les candidatures pour la liste déroulante
+$id_scrutin = isset($_POST['id_scrutin']) ? $_POST['id_scrutin'] : $scrutins[0]['id_scrutin']; // Prendre le premier scrutin par défaut
+$candidaturesStmt = $conn->prepare("SELECT c.id_candidature, u.nom, u.prenom, s.titre FROM candidature c 
+JOIN users u ON c.id_user = u.id_user
+JOIN scrutin s ON c.id_scrutin = s.id_scrutin
+WHERE s.id_scrutin = ?");
+$candidaturesStmt->execute([$id_scrutin]);
+$candidatures = $candidaturesStmt->fetchAll(PDO::FETCH_ASSOC);
+
 ?>
 
 <!DOCTYPE html>
@@ -93,8 +114,6 @@ $users = $usersStmt->fetchAll(PDO::FETCH_ASSOC);
             <?php endforeach; ?>
         </select>
 
-        <!-- <label>ID Utilisateur (Candidat)</label>
-        <input type="number" name="id_user" required> -->
         <label>Choisir l'ustilisateur</label>
         <select name="id_user">
             <?php foreach ($users as $u): ?>
@@ -111,6 +130,46 @@ $users = $usersStmt->fetchAll(PDO::FETCH_ASSOC);
         <input type="file" name="photo" accept="image/*">
 
         <button type="submit" name="ajouter_candidat">Ajouter le Candidat</button>
+    </form>
+
+    <!-- FORMULAIRE DE SUPPRESSION DE SCRUTIN -->
+    <form method="POST" action="../Features/maker.php">
+        <h2>3. Supprimer un scrutin</h2>
+
+        <label>Choisir le scrutin</label>
+        <select name="id_scrutin" id="">
+            <?php foreach ($scrutins as $s): ?>
+                <option value="<?= $s['id_scrutin'] ?>">
+                    <?= htmlspecialchars($s['titre']) ?>
+                </option>
+            <?php endforeach; ?>
+        </select>
+        <button type="submit" name="del_scrutin">Supprimer le scrutin</button>
+    </form>
+
+    <!-- FORMULAIRE DE SUPPRESSION DE CANDIDAT -->
+    <form method="POST" action="">
+        <h2>4. Supprimer un candidat</h2>
+
+        <label>Choisir le scrutin</label>
+        <select name="id_scrutin" onchange="this.form.submit()">
+            <?php foreach ($scrutins as $s): ?>
+                <option value="<?= $s['id_scrutin'] ?>" <?= $id_scrutin == $s['id_scrutin'] ? 'selected' : '' ?>>
+                    <?= htmlspecialchars($s['titre']) ?>
+                </option>
+            <?php endforeach; ?>
+        </select>
+    </form>
+    <form method="POST" action="../Features/maker.php">
+        <label>Choisir le candidat</label>
+        <select name="id_candidature">
+            <?php foreach ($candidatures as $c): ?>
+                <option value="<?= $c['id_candidature'] ?>">
+                    <?= htmlspecialchars($c['nom'] . " " . $c['prenom']) ?>
+                </option>
+            <?php endforeach; ?>
+        </select>
+        <button type="submit" name="del_candidat">Supprimer le candidat</button>
     </form>
 
     <!-- FOOTER -->

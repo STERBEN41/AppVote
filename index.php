@@ -79,7 +79,7 @@ session_start();
             if (isset($_SESSION['user'])) {
                 ?>
                 <a href="/App_Vote2/Views/scrutins.php" class="btn btn-main mt-4">
-                    Voter maintenant
+                    Dashboard
                 </a>
 
             <?php } else { ?>

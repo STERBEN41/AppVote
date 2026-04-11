@@ -114,3 +114,56 @@ if (isset($_POST['ajouter_candidat'])) {
 
 
 }
+
+/************** SUPPRIMER UN CANDIDAT  ******************/
+
+if(isset($_POST['del_candidat'])) {
+    $id_candidature = $_POST['id_candidature'];
+
+    // Recuperer l'id_user du candidat pour mettre à jour le role après suppression
+    $userStmt = $conn->prepare("SELECT id_user FROM candidature WHERE id_candidature = ? ");
+    $userStmt->execute([$id_candidature]);
+    $user = $userStmt->fetch(PDO::FETCH_ASSOC);
+    $id_user = $user['id_user'];
+
+    $sql = $conn->prepare("DELETE FROM candidature WHERE id_candidature = ? ");
+    if($sql->execute([$id_candidature])) {
+        //Mise à jour du role du candidat supprimer
+        $updateRole = $conn->prepare("UPDATE users SET role = 'etudiant' WHERE id_user = ? ");
+        $updateRole->execute([$id_user]);
+        $_SESSION['succes_message'] = "Candidat supprimé avec succes.";
+        header('location: ../Views/scrutins.php');
+        exit();
+    } else{
+        $_SESSION['error_message'] = "Une erreur est survenue lors de la suppression du candidat.";
+        header('location: ../Views/admin.php');
+        exit();
+    }
+}
+
+/************** SUPPRIMER UN SCRUTIN  ******************/
+
+if(isset($_POST['del_scrutin'])) {
+    $id_scrutin = $_POST['id_scrutin'];
+
+    //Verifier que les candidats ont été supprimer
+    $sqlCheck = $conn->prepare("SELECT COUNT(*) FROM candidature WHERE id_scrutin = ?");
+    $sqlCheck->execute([$id_scrutin]);
+    $nb_candidature = $sqlCheck->fetchColumn();    
+    if($nb_candidature > 0) {
+        $_SESSION['error_message'] = "Veuillez supprimer tous les candidats de ce scrutin avant de le supprimer.";
+        header('location: ../Views/admin.php');
+        exit();
+    } else{
+        $sql = $conn->prepare("DELETE FROM scrutin WHERE id_scrutin = ?");
+        if($sql->execute([$id_scrutin])) {
+            $_SESSION['succes_message'] = "Suppression du scrutin réussie.";
+            header('location: ../Views/scrutins.php');
+            exit();
+        } else{
+            $_SESSION['error_message'] = "Une erreur est survenue lors de la suppression du scrutin.";
+            header('location: ../Views/admin.php');
+            exit();
+        }
+    }
+}
